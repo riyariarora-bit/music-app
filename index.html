@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b0a"><title>Groove — your music, your way</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#home"><span class="brand-icon">♫</span> groove<span class="brand-dot">.</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="home"><span>⌂</span> Home</button>
+        <button class="nav-link" data-view="search"><span>⌕</span> Search</button>
+        <button class="nav-link" data-view="library"><span>▤</span> Your library</button>
+      </nav>
+      <div class="side-section"><div class="section-head"><span>YOUR COLLECTION</span><button id="newPlaylist" class="icon-button" title="Create playlist" aria-label="Create playlist">＋</button></div>
+        <button class="nav-link" data-view="liked"><span class="heart-mini">♥</span> Liked songs</button>
+        <div id="playlistNav" class="playlist-nav"></div>
+      </div>
+      <div class="sidebar-bottom"><div class="local-note"><span class="local-icon">♫</span><div><b>Your music stays yours</b><small>Library saved on this device</small></div></div><button class="import-button" id="importButton"><span>＋</span> Add your music</button><input id="fileInput" type="file" accept="audio/*" multiple hidden></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div class="history-controls"><button class="round-btn" id="backButton" aria-label="Go back">‹</button><button class="round-btn" id="forwardButton" aria-label="Go forward">›</button></div><label class="searchbox"><span>⌕</span><input id="searchInput" placeholder="What do you want to hear?" autocomplete="off"><kbd>⌘ K</kbd></label><div class="user-pill"><span class="user-avatar">G</span><span>Guest</span><span class="chevron">⌄</span></div></header>
+      <section id="view" class="view" tabindex="-1"></section>
+    </main>
+  </div>
+  <footer class="player">
+    <div class="now-playing"><div class="mini-cover cover-cover" id="playerCover">♪</div><div class="track-meta"><b id="playerTitle">Pick a track</b><span id="playerArtist">Your next favorite is waiting</span></div><button class="like-btn" id="playerLike" aria-label="Like track">♡</button></div>
+    <div class="transport"><div class="transport-buttons"><button class="player-icon" id="shuffleBtn" title="Shuffle" aria-label="Shuffle">⤨</button><button class="player-icon" id="prevBtn" title="Previous" aria-label="Previous">◀|</button><button class="play-btn" id="playBtn" aria-label="Play">▶</button><button class="player-icon" id="nextBtn" title="Next" aria-label="Next">|▶</button><button class="player-icon" id="repeatBtn" title="Repeat" aria-label="Repeat">↻</button></div><div class="timeline"><span id="currentTime">0:00</span><input id="seekBar" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="duration">0:00</span></div></div>
+    <div class="player-right"><button class="player-icon queue-toggle" id="queueToggle" title="Queue" aria-label="Queue">☷</button><span class="volume-icon">◖</span><input id="volumeBar" type="range" min="0" max="1" step="0.01" value="0.75" aria-label="Volume"></div>
+  </footer>
+  <audio id="audio" preload="metadata"></audio><div id="toast" class="toast" role="status"></div><div id="modalRoot"></div>
+  <script src="app.js"></script>
+</body>
+</html>
+
